@@ -1,0 +1,219 @@
+<!-- Toast notifications -->
+<div class="toast-stack">
+  <div *ngFor="let t of toasts" class="toast" [class]="t.type">{{ t.message }}</div>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- ── Welcome Hero ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-greeting">{{ greeting }}, <strong>{{ userName }}</strong>! 👋</p>
+      <p class="hero-date">{{ today() }}</p>
+      <p class="hero-quote">"{{ quotes[quoteIndex] }}"</p>
+    </div>
+    <div class="hero-time">
+      <div class="clock">{{ currentTime }}</div>
+      <div class="clock-label">Local Time</div>
+    </div>
+  </section>
+
+  <!-- ── Stats Row ── -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e8f5e9">🏃</div>
+      <div>
+        <div class="stat-value">{{ programs.length }}</div>
+        <div class="stat-label">Programs Available</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fff3e0">🏆</div>
+      <div>
+        <div class="stat-value">{{ challenges.length }}</div>
+        <div class="stat-label">Active Challenges</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e3f2fd">📅</div>
+      <div>
+        <div class="stat-value">{{ events.length }}</div>
+        <div class="stat-label">Upcoming Events</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fce4ec">✅</div>
+      <div>
+        <div class="stat-value">{{ registeredCount }}</div>
+        <div class="stat-label">My Registrations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tab Navigation ── -->
+  <nav class="tab-nav">
+    <button [class.active]="activeTab==='overview'"    (click)="activeTab='overview'">📊 Overview</button>
+    <button [class.active]="activeTab==='programs'"    (click)="activeTab='programs'">📚 Programs</button>
+    <button [class.active]="activeTab==='events'"      (click)="activeTab='events'">🗓️ Events</button>
+    <button [class.active]="activeTab==='challenges'"  (click)="activeTab='challenges'">🏆 Challenges</button>
+  </nav>
+
+  <!-- ══ OVERVIEW TAB ══ -->
+  <div *ngIf="activeTab==='overview'">
+
+    <!-- Personalized Recommendations -->
+    <section class="section">
+      <div class="section-header">
+        <h2>⭐ Recommended for You</h2>
+        <span class="badge">{{ recommendations.length }} picks</span>
+      </div>
+      <div class="grid-3 recommended-grid">
+        <article *ngFor="let r of recommendations"
+          class="card rec-card"
+          (click)="openRecommendation(r.title)"
+          role="button"
+          tabindex="0">
+          <div class="card-badge" [style.background]="categoryColor(r.category)">{{ r.category }}</div>
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.description }}</p>
+          <div class="card-footer">
+            <span class="level-badge">{{ levelIcon(r.level) }} {{ r.level }}</span>
+            <span class="open-label">View Details</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Events Preview -->
+    <section class="section">
+      <div class="section-header">
+        <h2>🗓️ Upcoming Events</h2>
+        <button class="view-all-btn" (click)="activeTab='events'">View All →</button>
+      </div>
+      <div class="grid-3">
+        <article *ngFor="let ev of events" class="card event-card">
+          <div class="event-mode-badge" [class.online]="ev.mode==='Online'" [class.inperson]="ev.mode==='In-Person'">
+            {{ ev.mode === 'Online' ? '💻' : '📍' }} {{ ev.mode }}
+          </div>
+          <h3>{{ ev.title }}</h3>
+          <p class="event-date">📆 {{ ev.date }}</p>
+          <p class="event-attendees" *ngIf="ev.registered_count !== undefined">
+            👥 {{ ev.registered_count }} registered
+          </p>
+          <button class="register-btn"
+            [class.registered]="ev.is_registered"
+            [disabled]="ev.is_registered || registeringId === ev.id"
+            (click)="registerForEvent(ev)">
+            <span *ngIf="registeringId === ev.id">⏳ Registering…</span>
+            <span *ngIf="ev.is_registered && registeringId !== ev.id">✅ Registered</span>
+            <span *ngIf="!ev.is_registered && registeringId !== ev.id">Register Now</span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ══ PROGRAMS TAB ══ -->
+  <div *ngIf="activeTab==='programs'">
+    <section class="section">
+      <div class="section-header">
+        <h2>📚 All Wellness Programs</h2>
+        <span class="badge">{{ programs.length }} programs</span>
+      </div>
+      <div class="grid-4">
+        <article *ngFor="let p of programs" class="card program-card">
+          <div class="program-top" [style.background]="categoryColor(p.category) + '18'">
+            <div class="cat-pill" [style.background]="categoryColor(p.category)">{{ p.category }}</div>
+          </div>
+          <div class="program-body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            <div class="card-footer">
+              <span class="level-badge">{{ levelIcon(p.level) }} {{ p.level }}</span>
+              <button class="pill-btn">Explore →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ EVENTS TAB ══ -->
+  <div *ngIf="activeTab==='events'">
+    <section class="section">
+      <div class="section-header">
+        <h2>🗓️ Events & Webinars</h2>
+        <span class="badge">{{ registeredCount }} / {{ events.length }} registered</span>
+      </div>
+      <div class="events-list">
+        <article *ngFor="let ev of events" class="event-row">
+          <div class="event-row-date">
+            <span class="event-day">{{ ev.date | slice:8:10 }}</span>
+            <span class="event-month">{{ ev.date | slice:5:7 | date:'MMM' }}</span>
+          </div>
+          <div class="event-row-info">
+            <h3>{{ ev.title }}</h3>
+            <div class="event-meta">
+              <span class="event-mode-badge" [class.online]="ev.mode==='Online'" [class.inperson]="ev.mode==='In-Person'">
+                {{ ev.mode === 'Online' ? '💻' : '📍' }} {{ ev.mode }}
+              </span>
+              <span class="attendees" *ngIf="ev.registered_count !== undefined">
+                👥 {{ ev.registered_count }} attendee{{ ev.registered_count === 1 ? '' : 's' }}
+              </span>
+            </div>
+          </div>
+          <div class="event-row-action">
+            <button class="register-btn large"
+              [class.registered]="ev.is_registered"
+              [disabled]="ev.is_registered || registeringId === ev.id"
+              (click)="registerForEvent(ev)">
+              <span *ngIf="registeringId === ev.id">⏳ Registering…</span>
+              <span *ngIf="ev.is_registered && registeringId !== ev.id">✅ Registered</span>
+              <span *ngIf="!ev.is_registered && registeringId !== ev.id">Register →</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ CHALLENGES TAB ══ -->
+  <div *ngIf="activeTab==='challenges'">
+    <section class="section">
+      <div class="section-header">
+        <h2>🏆 Wellness Challenges</h2>
+        <span class="badge">{{ challenges.length }} active</span>
+      </div>
+      <div class="grid-3">
+        <article *ngFor="let c of challenges" class="card challenge-card">
+          <div class="challenge-header">
+            <h3>{{ c.title }}</h3>
+            <span class="reward-badge">🎁 {{ c.reward }}</span>
+          </div>
+          <div class="progress-section">
+            <div class="progress-labels">
+              <span>Progress</span>
+              <span class="pct">{{ c.progress }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" [style.width.%]="c.progress"
+                   [class.high]="c.progress >= 70"
+                   [class.mid]="c.progress >= 40 && c.progress < 70"
+                   [class.low]="c.progress < 40">
+              </div>
+            </div>
+          </div>
+          <p class="challenge-status">
+            <span *ngIf="c.progress < 40">🔥 Keep going!</span>
+            <span *ngIf="c.progress >= 40 && c.progress < 70">⚡ Great momentum!</span>
+            <span *ngIf="c.progress >= 70 && c.progress < 100">🚀 Almost there!</span>
+            <span *ngIf="c.progress >= 100">🏅 Completed!</span>
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+</div>
+

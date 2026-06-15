@@ -1,0 +1,27 @@
+<section class="auth-shell">
+  <div class="brand-panel">
+    <span class="brand-leaf">🌿</span>
+    <h1>PulsePoint Wellness</h1>
+    <p>Employee wellness management in one place.</p>
+  </div>
+
+  <form class="auth-card" [formGroup]="form" (ngSubmit)="login()" novalidate>
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Log in to continue your wellness journey.</p>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="you@company.com" />
+    <small *ngIf="form.controls.email.touched && form.controls.email.invalid">Valid email is required.</small>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" placeholder="Enter your password" />
+    <small *ngIf="form.controls.password.touched && form.controls.password.invalid">Password must be at least 8 characters.</small>
+
+    <button type="submit">Login</button>
+    <a class="forgot" routerLink="/forgot-password">Forgot Password?</a>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="switch">No account? <a routerLink="/register">Register here</a></p>
+    <p class="switch">Admin? <a routerLink="/admin-login">Admin Login →</a></p>
+  </form>
+</section>

@@ -1,0 +1,84 @@
+<nav class="navbar">
+  <!-- Brand -->
+  <a class="nav-brand" routerLink="/dashboard" (click)="closeMenus()">
+    <span class="brand-leaf">🌿</span>
+    <span class="brand-text">PulsePoint</span>
+    <span class="brand-sub">Wellness</span>
+  </a>
+
+  <!-- Desktop nav links -->
+  <ul class="nav-links" [class.open]="menuOpen">
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenus()">
+        <span class="nav-icon">🏠</span> Home
+      </a>
+    </li>
+    <li>
+      <a routerLink="/request" routerLinkActive="active" (click)="closeMenus()">
+        <span class="nav-icon">📋</span> Request
+      </a>
+    </li>
+    <li>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenus()">
+        <span class="nav-icon">ℹ️</span> About
+      </a>
+    </li>
+    <li>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenus()">
+        <span class="nav-icon">✉️</span> Contact
+      </a>
+    </li>
+    <li *ngIf="isAdmin">
+      <a routerLink="/admin" routerLinkActive="active" (click)="closeMenus()">
+        <span class="nav-icon">🛡️</span> Admin
+      </a>
+    </li>
+  </ul>
+
+  <!-- Profile area -->
+  <div class="nav-right">
+    <button class="profile-btn" (click)="toggleProfile($event)" aria-label="User menu">
+      <div class="avatar">{{ userInitial }}</div>
+      <div class="profile-info">
+        <span class="profile-name">{{ userName }}</span>
+        <span class="profile-role">{{ roleLabel }}</span>
+      </div>
+      <span class="chevron" [class.up]="profileOpen">▾</span>
+    </button>
+
+    <div class="profile-dropdown" [class.open]="profileOpen" (click)="$event.stopPropagation()">
+      <div class="dropdown-header">
+        <div class="dropdown-avatar">{{ userInitial }}</div>
+        <div>
+          <strong>{{ userName }}</strong>
+          <small>{{ roleLabel }} Account</small>
+        </div>
+      </div>
+      <hr class="dropdown-divider" />
+      <a routerLink="/profile" class="dropdown-item" (click)="closeMenus()">
+        <span>👤</span> My Profile
+      </a>
+      <a routerLink="/dashboard" class="dropdown-item" (click)="closeMenus()">
+        <span>📊</span> Dashboard
+      </a>
+      <a routerLink="/request" class="dropdown-item" (click)="closeMenus()">
+        <span>📋</span> My Requests
+      </a>
+      <a *ngIf="isAdmin" routerLink="/admin" class="dropdown-item" (click)="closeMenus()">
+        <span>🛡️</span> Admin Dashboard
+      </a>
+      <hr class="dropdown-divider" />
+      <button class="dropdown-item logout" (click)="logout()">
+        <span>🚪</span> Sign Out
+      </button>
+    </div>
+  </div>
+
+  <!-- Hamburger for mobile -->
+  <button class="hamburger" (click)="toggleMenu($event)" [class.open]="menuOpen" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>

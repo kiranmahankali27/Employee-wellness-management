@@ -1,0 +1,40 @@
+<section class="auth-shell">
+  <form class="auth-card" [formGroup]="form" (ngSubmit)="register()" novalidate>
+    <div class="brand-panel">
+      <h1>PulsePoint Wellness</h1>
+      <p>Personalized wellness platform for employees.</p>
+    </div>
+
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Build better habits with personalized wellness support.</p>
+
+    <label for="name">Name</label>
+    <input id="name" formControlName="name" placeholder="Your full name" />
+    <small *ngIf="form.controls.name.touched && form.controls.name.invalid">Name is required (min 2 chars).</small>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="you@company.com" />
+    <small *ngIf="form.controls.email.touched && form.controls.email.invalid">Valid email is required.</small>
+
+    <label for="preferredCategory">Preferred Wellness Category</label>
+    <select id="preferredCategory" formControlName="preferredCategory">
+      <option value="Mental Health">Mental Health</option>
+      <option value="Fitness">Fitness</option>
+      <option value="Nutrition">Nutrition</option>
+      <option value="Stress Management">Stress Management</option>
+    </select>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" placeholder="Create a strong password" />
+    <small>Password strength: {{ passwordStrength }}</small>
+    <small class="requirement">Use 8+ chars, 1 uppercase, 1 number, 1 special character.</small>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Re-enter password" />
+    <small *ngIf="passwordsMismatch">Passwords do not match.</small>
+
+    <button type="submit">Register</button>
+    <p class="message">{{ apiMessage }}</p>
+    <p class="switch">Already registered? <a routerLink="/login">Login</a></p>
+  </form>
+</section>
