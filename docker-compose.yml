@@ -4,62 +4,62 @@ services:
   mysql:
     image: mysql:8.0
     container_name: wellness_mysql
+    restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: wellness_password
+      MYSQL_ROOT_PASSWORD: root_password_123
       MYSQL_DATABASE: wellness_db
       MYSQL_USER: wellness_user
-      MYSQL_PASSWORD: wellness_user_password
+      MYSQL_PASSWORD: Test1234
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: wellness_backend
+    restart: unless-stopped
     environment:
-      DATABASE_URL: mysql+pymysql://root:wellness_password@mysql:3306/wellness_db
+      DATABASE_URL: "mysql+pymysql://wellness_user:Test1234@mysql:3306/wellness_db"
       FLASK_ENV: production
       FLASK_APP: app
       SECRET_KEY: docker-secret-key-change-in-production
       ADMIN_EMAIL: pulsepointwellnesscompany@gmail.com
       ADMIN_PASSWORD: Admin@123
       SMTP_USER: pulsepointwellnesscompany@gmail.com
-      SMTP_PASSWORD: aofx zpto zfwf qbia
+      SMTP_PASSWORD: "aofx zpto zfwf qbia"
       SMTP_SENDER_EMAIL: pulsepointwellnesscompany@gmail.com
       SMTP_HOST: smtp.gmail.com
       SMTP_PORT: 587
       SMTP_USE_TLS: "true"
-      SMTP_SENDER_NAME: PulsePoint Wellness
+      SMTP_SENDER_NAME: "PulsePoint Wellness"
       CONTACT_EMAIL: pulsepointwellnesscompany@gmail.com
-      CONTACT_PHONE: +91 7995512345
-      CONTACT_ADDRESS: Sarjapur, Bangalore, Karnataka, India
+      CONTACT_PHONE: "+91 7995512345"
+      CONTACT_ADDRESS: "Sarjapur, Bangalore, Karnataka, India"
       FRONTEND_BASE_URL: http://localhost:3000
       PORT: 5001
+      SHOW_RESET_LINK_IN_API: "false"
     ports:
       - "5001:5001"
     depends_on:
       mysql:
         condition: service_healthy
-    volumes:
-      - ./backend:/app
-    command: python app.py
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        API_URL: http://localhost:5001
+        API_URL: http://backend:5001
     container_name: wellness_frontend
-    environment:
-      NODE_ENV: production
+    restart: unless-stopped
     ports:
       - "3000:80"
     depends_on:

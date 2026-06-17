@@ -1,0 +1,27 @@
+# Local environment overrides — must never go into the Docker image
+.env
+.env.example
+
+# Python compiled files (Windows pyc files break Linux containers)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local SQLite database file
+instance/
+*.db
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Git folder
+.git/
+.gitignore
+
+# Editor/OS files
+.DS_Store
+Thumbs.db
+*.swp

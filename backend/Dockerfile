@@ -9,22 +9,17 @@ COPY . .
 
 ENV FLASK_APP=app
 ENV FLASK_ENV=production
-ENV DATABASE_URL=mysql+pymysql://root:wellness_password@mysql:3306/wellness_db
-ENV SECRET_KEY=docker-secret-key-change-in-production
+ENV DATABASE_URL=mysql+pymysql://wellness_user:Test1234@mysql:3306/wellness_db
+ENV SECRET_KEY=change-me-in-production
 ENV ADMIN_EMAIL=pulsepointwellnesscompany@gmail.com
 ENV ADMIN_PASSWORD=Admin@123
-ENV SMTP_USER=pulsepointwellnesscompany@gmail.com
-ENV SMTP_PASSWORD=aofx zpto zfwf qbia
-ENV SMTP_SENDER_EMAIL=pulsepointwellnesscompany@gmail.com
 ENV SMTP_HOST=smtp.gmail.com
 ENV SMTP_PORT=587
 ENV SMTP_USE_TLS=true
 ENV SMTP_SENDER_NAME=PulsePoint Wellness
-ENV CONTACT_EMAIL=pulsepointwellnesscompany@gmail.com
-ENV CONTACT_PHONE=+91 7995512345
-ENV CONTACT_ADDRESS=Sarjapur, Bangalore, Karnataka, India
-ENV FRONTEND_BASE_URL=http://localhost:4200
+ENV FRONTEND_BASE_URL=http://localhost:3000
 ENV PORT=5001
+ENV SHOW_RESET_LINK_IN_API=false
 
 EXPOSE 5001
 
