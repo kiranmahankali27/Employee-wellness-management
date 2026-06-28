@@ -28,7 +28,7 @@ ALLOWED_CATEGORIES = {
 
 
 def _admin_email() -> str:
-    return os.getenv('ADMIN_EMAIL', 'admin@wellness.com').strip().lower()
+    return os.getenv('ADMIN_EMAIL', 'admin@pulsepointwellness.local').strip().lower()
 
 
 def _admin_password() -> str:
@@ -48,7 +48,7 @@ def _admin_password() -> str:
 
 
 def _contact_email() -> str:
-    return os.getenv('CONTACT_EMAIL', 'pulsepointwellnesscompany@gmail.com').strip().lower()
+    return os.getenv('CONTACT_EMAIL', 'support@pulsepointwellness.local').strip().lower()
 
 
 def _contact_phone() -> str:

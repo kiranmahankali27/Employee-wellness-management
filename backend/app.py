@@ -5,4 +5,5 @@ app = create_app()
 
 if __name__ == '__main__':
     port = int(os.getenv('PORT', '5001'))
-    app.run(debug=True, port=port)
+    debug = os.getenv('FLASK_DEBUG', 'false').strip().lower() == 'true'
+    app.run(host='0.0.0.0', debug=debug, port=port)

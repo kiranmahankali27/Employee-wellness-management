@@ -1,9 +1,10 @@
 # Employee Wellness Management Platform
 
-This project implements the PDF use case using:
+This project is a full-stack wellness portal built with:
 - Frontend: Angular
 - Backend: Python + Flask REST APIs
-- Database: MySQL
+- Database: MySQL via SQLAlchemy
+- Deployment: Docker Compose with Nginx
 
 ## Project Structure
 
@@ -79,7 +80,7 @@ pip install -r requirements.txt
 python run.py
 ```
 
-Backend starts at `http://127.0.0.1:5000`
+Backend starts at `http://127.0.0.1:5001`
 
 ### Frontend Setup
 
@@ -98,8 +99,29 @@ npm start
 
 Frontend starts at `http://localhost:4200`
 
+## Docker Setup
+
+1. Copy the root env template and adjust values if needed:
+
+```powershell
+copy .env.example .env
+```
+
+2. Start the full stack:
+
+```powershell
+docker compose up --build
+```
+
+3. Open the app:
+
+```text
+http://localhost:3000
+```
+
 ## Notes
 
 - Login returns a mock token for demo flow.
 - Seed data is inserted automatically on first backend startup.
 - CORS is enabled for local frontend-backend communication.
+- Frontend Docker traffic uses the Nginx `/api` proxy so the app works on other systems without changing source URLs.

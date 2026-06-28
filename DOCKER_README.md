@@ -19,7 +19,8 @@ cd 26SUB0721_U30
 ### 2. Build and Run Everything
 
 ```bash
-docker-compose up --build
+cp .env.example .env
+docker compose up --build
 ```
 
 This will:
@@ -27,15 +28,16 @@ This will:
 - Build and start Flask backend (port 5001)
 - Build and start Angular frontend via nginx (port 3000)
 - Automatically seed the database with sample data
+- Use values from the root `.env` file when you need to override ports, admin login, or SMTP settings
 
 ### 3. Access the Application
 
 | Component | URL | Credentials |
 |-----------|-----|-------------|
 | **Frontend** | http://localhost:3000 | Register or use existing account |
-| **Admin Login** | http://localhost:3000/admin-login | Email: `pulsepointwellnesscompany@gmail.com` / Password: `Admin@123` |
+| **Admin Login** | http://localhost:3000/admin-login | Email: `admin@pulsepointwellness.local` / Password: `Admin@12345` |
 | **Backend API** | http://localhost:5001 | (used by frontend) |
-| **MySQL Database** | localhost:3306 | User: `root` / Password: `wellness_password` / DB: `wellness_db` |
+| **MySQL Database** | localhost:3306 | User: `wellness_user` / Password: `wellness_password` / DB: `wellness_db` |
 
 ---
 
@@ -44,7 +46,7 @@ This will:
 ### Option 1: Using MySQL Client (Command Line)
 
 ```bash
-mysql -h 127.0.0.1 -u root -p wellness_db
+mysql -h 127.0.0.1 -P 3306 -u wellness_user -p wellness_db
 # When prompted, enter password: wellness_password
 
 # Inside MySQL:
@@ -62,7 +64,7 @@ Download and install **MySQL Workbench** or **DBeaver**:
 **Connection Details:**
 - Host: `127.0.0.1`
 - Port: `3306`
-- User: `root`
+- User: `wellness_user`
 - Password: `wellness_password`
 - Database: `wellness_db`
 
@@ -86,19 +88,19 @@ You'll see all tables and data with a nice UI.
 
 ## Important Configuration
 
-All credentials and settings are in **docker-compose.yml**:
+Runtime defaults are in **docker-compose.yml**, and optional overrides can be placed in the root `.env` file:
 
 ```yaml
 MySQL:
-  - User: root
+  - User: wellness_user
   - Password: wellness_password
   - Database: wellness_db
 
 Backend:
-  - Admin Email: pulsepointwellnesscompany@gmail.com
-  - Admin Password: Admin@123
-  - SMTP Email: pulsepointwellnesscompany@gmail.com (Gmail SMTP configured)
-  - Frontend URL: http://localhost:4200 (change if needed)
+  - Admin Email: admin@pulsepointwellness.local
+  - Admin Password: Admin@12345
+  - SMTP values are optional; if omitted, the app still works but emails are skipped
+  - Frontend URL: http://localhost:3000
 
 Frontend:
   - Runs on port 3000 (nginx reverse proxy to backend)
@@ -112,38 +114,38 @@ Frontend:
 ### Stop all containers
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ### Stop and remove data (database reset)
 
 ```bash
-docker-compose down -v
+docker compose down -v
 ```
 
 ### View logs
 
 ```bash
-docker-compose logs -f backend
-docker-compose logs -f mysql
+docker compose logs -f backend
+docker compose logs -f mysql
 ```
 
 ### Rebuild after code changes
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 ### Access backend shell
 
 ```bash
-docker exec -it wellness_backend bash
+docker compose exec backend sh
 ```
 
 ### Access MySQL shell
 
 ```bash
-docker exec -it wellness_mysql mysql -u root -p wellness_db
+docker compose exec mysql mysql -u wellness_user -p wellness_db
 # Password: wellness_password
 ```
 
@@ -176,8 +178,8 @@ The seed data loads automatically on app startup if tables are empty.
 
 ### Frontend Can't Connect to Backend
 
-- Ensure backend is running: `docker-compose ps`
-- Check backend logs: `docker-compose logs backend`
+- Ensure backend is running: `docker compose ps`
+- Check backend logs: `docker compose logs backend`
 - Clear browser cache and refresh
 
 ---
@@ -222,7 +224,7 @@ Access at http://localhost:4200
    ```bash
    git clone https://gitlab.com/your-username/project-name.git
    cd project-name
-   docker-compose up --build
+  docker compose up --build
    ```
 
 ---
@@ -246,7 +248,7 @@ Access at http://localhost:4200
 ## Next Steps
 
 1. Review and customize credentials in `docker-compose.yml`
-2. Run `docker-compose up --build`
+2. Run `docker compose up --build`
 3. Open http://localhost:3000
 4. Test with admin login credentials
 5. Check MySQL database to see tables and data
@@ -259,5 +261,5 @@ For issues:
 - Check logs: `docker-compose logs -f`
 - Ensure Docker & Docker Compose are installed
 - Verify ports 3000, 5001, 3306 are available
-- Clear Docker cache: `docker-compose down -v && docker system prune`
+- Clear Docker cache: `docker compose down -v && docker system prune`
 
